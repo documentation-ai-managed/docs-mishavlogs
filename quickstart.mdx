@@ -1,0 +1,155 @@
+---
+title: Quickstart Guide
+description: Set up your MishaVlogs account and create your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+Before starting, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- A valid email address for account verification
+- Optional: An `{API_KEY}` from your MishaVlogs dashboard for programmatic access
+
+</Callout>
+
+## Create Your Account
+
+Follow these steps to register and log in to MishaVlogs.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="globe">
+    Open your browser and navigate to `https://app.example.com`.
+
+    Click the **Sign Up** button in the top right corner.
+  </Step>
+  <Step title="Fill Registration Form" icon="user-plus">
+    Enter your email, create a strong password, and provide your full name.
+
+    Accept the terms of service and click **Create Account**.
+  </Step>
+  <Step title="Verify Your Email" icon="mail">
+    Check your inbox for a verification email from MishaVlogs.
+
+    Click the verification link to activate your account.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to `https://app.example.com` and sign in with your credentials.
+
+    You'll land on the dashboard ready to create spaces.
+  </Step>
+</Steps>
+
+## Create Your First Documentation Project
+
+Once logged in, create a new documentation space for your project.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, click **New Documentation Space**.
+
+    Enter a name like `My Project Docs` and a brief description.
+  </Step>
+  <Step title="Select Template" icon="layout">
+    Choose the **Blank Space** template for full customization or pick a starter template.
+
+    Click **Create Space** to generate it.
+  </Step>
+</Steps>
+
+## Initial Space Configuration
+
+Configure basic settings for your space using the dashboard interface.
+
+<Tabs>
+  <Tab title="Basic Settings" icon="settings">
+    In your space settings:
+
+    - Set the space slug to `my-project-docs`
+    - Enable public access if needed
+    - Add collaborators via email invites
+
+    Save changes to apply them immediately.
+  </Tab>
+  <Tab title="API Integration" icon="code">
+    Generate an `{API_KEY}` from **Settings > API**.
+
+    Use it for uploads:
+
+````javascript
+const API_KEY = 'your-api-key-here';
+const spaceId = 'your-space-id';
+````
+
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+
+Test your configuration by previewing the space at `https://docs.example.com/my-project-docs`.
+
+</Callout>
+
+## Upload Your First Document
+
+Add content to your space via the UI or API.
+
+<CodeGroup tabs="Dashboard,cURL">
+  ```javascript
+  // Dashboard upload (UI steps)
+  1. Navigate to your space
+  2. Click "New Document"
+  3. Paste Markdown content
+  4. Publish
+  ```
+
+  ````bash
+  curl -X POST https://api.example.com/v1/spaces/{spaceId}/documents \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "title": "Welcome",
+      "content": "# Hello World\nYour first doc!",
+      "slug": "welcome"
+    }'
+  ````
+</CodeGroup>
+
+<Response tabs="200">
+```json
+{
+  "id": "doc_abc123",
+  "title": "Welcome",
+  "status": "published",
+  "url": "https://docs.example.com/my-project-docs/welcome"
+}
+```
+</Response>
+
+## Next Steps
+
+Explore more features to enhance your documentation.
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API access with tokens and webhooks.
+  </Card>
+  <Card title="Advanced Configuration" icon="settings">
+    Dive into custom themes and integrations.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+```mermaid
+graph LR
+    A[Sign Up] --> B[Create Space]
+    B --> C[Configure]
+    C --> D[Upload Doc]
+    D --> E[Publish & Share]
+```
+
+Your MishaVlogs space is now ready! Start documenting your project and invite your team.

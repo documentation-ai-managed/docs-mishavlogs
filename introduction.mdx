@@ -1,0 +1,116 @@
+---
+title: Introduction to MishaVlogs
+description: Get an overview of MishaVlogs, a documentation management platform designed to help you organize and maintain project documentation efficiently.
+---
+
+## Overview
+
+MishaVlogs helps you create, organize, and manage documentation for your projects in one centralized space. You can build structured docs with markdown, MDX components, and custom layouts while collaborating with your team. Focus on content while MishaVlogs handles hosting, search, and versioning.
+
+This platform supports version control integration, real-time previews, and customizable themes using your brand colors like `#3B82F6`.
+
+## Key Features
+
+Discover the core capabilities that make MishaVlogs your go-to documentation solution.
+
+<Columns cols={3}>
+  <Card title="Structured Organization" icon="layers" href="#organization">
+    Nest pages, use frontmatter, and create sidebars for intuitive navigation.
+  </Card>
+  <Card title="Rich Components" icon="components" href="#components">
+    Embed `<Callout>`, `<Steps>`, and more for interactive docs.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share edits, comments, and previews with your team seamlessly.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Follow these guidelines to maintain consistency across your documentation.
+
+<Callout kind="info">
+
+Use the primary brand color `#3B82F6` for accents, buttons, and links. Pair it with neutral grays for readability.
+
+- Primary: `#3B82F6`
+- Secondary: `#1E40AF`
+- Text: `#111827`
+
+Avoid using the color for large backgrounds to ensure accessibility.
+
+</Callout>
+
+## Quick Start
+
+Get up and running with MishaVlogs in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+
+  Visit `https://dashboard.example.com` and sign up with your email.
+
+  </Step>
+  <Step title="Create Project" icon="plus">
+
+  Click "New Project" and enter your project name, like "MyApp Docs".
+
+  </Step>
+  <Step title="Add First Page" icon="file-text">
+
+  Upload or create your `introduction.mdx` file. Use frontmatter for metadata.
+
+  ```mdx
+  ---
+  title: My First Page
+  description: Welcome to my docs
+  ---
+  ## Hello World
+  ```
+  </Step>
+  <Step title="Publish" icon="globe">
+
+  Preview changes, then hit "Publish" to go live at `https://docs.example.com/myapp`.
+
+  </Step>
+</Steps>
+
+## Embed Examples
+
+Integrate MishaVlogs into your apps with simple API calls.
+
+<CodeGroup tabs="JavaScript,Python">
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/docs/publish', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+    body: JSON.stringify({ project: 'myapp', content: markdown })
+  });
+  ````
+  ````python
+  import requests
+
+  response = requests.post(
+      'https://api.example.com/v1/docs/publish',
+      headers={'Authorization': 'Bearer YOUR_API_KEY'},
+      json={'project': 'myapp', 'content': markdown}
+  )
+  ````
+</CodeGroup>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Dive into detailed setup and customization.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys and OAuth.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+
+Ready to build? Start with the [Quickstart Guide](/quickstart) for hands-on examples.
+
+</Callout>

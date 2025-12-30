@@ -1,0 +1,136 @@
+---
+title: Core Features
+description: Explore the main capabilities of MishaVlogs for organizing, editing, and collaborating on project documentation.
+---
+
+## Overview
+
+MishaVlogs provides powerful tools to manage your project documentation efficiently. You organize content into hierarchical structures, edit with rich formatting options, collaborate seamlessly with teams, and navigate quickly using advanced search. These features help you maintain clear, up-to-date docs.
+
+<Columns cols={3}>
+  <Card title="Organization" icon="folder" href="#document-organization">
+    Build nested hierarchies for complex projects.
+  </Card>
+  <Card title="Editing Tools" icon="edit-3" href="#editing-tools">
+    Format content with markdown and components.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share, review, and track changes in real time.
+  </Card>
+  <Card title="Search" icon="search" href="#search-navigation">
+    Find content instantly across your docs.
+  </Card>
+</Columns>
+
+## Document Organization and Hierarchy
+
+Create a structured hierarchy to keep your documentation intuitive. You nest pages into folders, define custom navigation menus, and link related content. This mirrors your project's architecture, making it easy for users to drill down.
+
+Use the API to manage structure programmatically:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/docs/hierarchy', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+    body: JSON.stringify({
+      path: '/project/docs/features',
+      title: 'Core Features'
+    })
+  });
+  ```
+  ```python
+  import requests
+  response = requests.post(
+    'https://api.example.com/docs/hierarchy',
+    headers={'Authorization': 'Bearer YOUR_TOKEN'},
+    json={'path': '/project/docs/features', 'title': 'Core Features'}
+  )
+  ```
+</CodeGroup>
+
+```mermaid
+graph TD
+    A[Root] --> B[Project]
+    B --> C[Docs]
+    C --> D[Features]
+    D --> E[Editing]
+    D --> F[Collaboration]
+    C --> G[API]
+```
+
+<Callout kind="tip">
+  Start with a flat structure for small projects, then nest as complexity grows.
+</Callout>
+
+## Editing and Formatting Tools
+
+Edit docs using markdown with MDX support for interactive components. You access real-time previews, syntax highlighting, and auto-save. Embed images, videos, and custom JSX like `<Callout>` or `<Steps>`.
+
+<Tabs>
+  <Tab title="Markdown Basics" icon="edit">
+    Write standard markdown for text, lists, and tables.
+
+    ````markdown
+    ## Heading
+
+    - List item
+    - Another item
+
+    | Feature | Benefit |
+    |---------|---------|
+    | Fast    | Quick edits |
+    ````
+  </Tab>
+  <Tab title="MDX Components" icon="code">
+    Add interactive elements.
+
+    <ParamField path="title" param-type="string" required="true">
+      Page title for navigation.
+    </ParamField>
+
+    <ResponseField name="content" field-type="object">
+      Rendered MDX output.
+    </ResponseField>
+  </Tab>
+</Tabs>
+
+## Collaboration and Version Control
+
+Invite team members to co-edit docs with granular permissions. Track changes via git-like version history, revert commits, and resolve conflicts. Real-time cursors show who edits what.
+
+<Steps>
+  <Step title="Invite Collaborator" icon="user-plus">
+    Go to project settings and add email addresses.
+  </Step>
+  <Step title="Set Permissions" icon="shield">
+    Choose roles: viewer, editor, or admin.
+  </Step>
+  <Step title="Review Changes" icon="git-branch">
+    View diffs and merge updates.
+
+    ````bash
+    git pull origin main
+    git commit -m "Update features doc"
+    git push origin main
+    ````
+  </Step>
+</Steps>
+
+<Expandable title="Advanced Version Control" default-open="false">
+  Integrate with GitHub for pull requests. Use webhooks at `https://your-webhook-url.com/webhook` to sync changes automatically.
+</Expandable>
+
+## Search and Navigation Functionalities
+
+Search across all docs with full-text indexing, filters by tags, and fuzzy matching. Navigation includes sidebar menus, breadcrumbs, and sitemaps. Keyboard shortcuts speed up workflows.
+
+| Feature       | Description                          | Shortcut     |
+|---------------|--------------------------------------|--------------|
+| Global Search | Query titles and content             | `<kbd>Ctrl</kbd>+<kbd>K</kbd>` |
+| Tag Filters   | Narrow by labels like `feature`      | Sidebar menu |
+| Breadcrumbs   | Track your path                      | Top bar      |
+
+<Callout kind="info">
+  Index new pages automatically after publishing for instant search availability.
+</Callout>

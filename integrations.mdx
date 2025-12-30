@@ -1,0 +1,137 @@
+---
+title: Integrations and Extensions
+description: Connect MishaVlogs with third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+MishaVlogs supports seamless integrations with version control systems, webhooks for automation, embedding external content, and exporting to various formats. These features extend your documentation capabilities, enabling automated updates, custom embeds, and multi-platform publishing.
+
+<Callout kind="info">
+  Review your MishaVlogs plan limits for integration quotas. Free plans support up to 5 webhooks.
+</Callout>
+
+## Supported VCS Integrations
+
+Connect MishaVlogs to your repository for automatic documentation syncs from GitHub, GitLab, or Bitbucket.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com/integrations/mishavlogs">
+    Sync docs from public or private repos. Auto-publish on merge to main.
+  </Card>
+  <Card title="GitLab" icon="git-branch" href="https://gitlab.com/integrations">
+    Mirror repositories and trigger builds on CI/CD pipelines.
+  </Card>
+  <Card title="Bitbucket" icon="git-pull-request" href="https://bitbucket.org/integrations">
+    Import repos and enable pull request previews.
+  </Card>
+</Columns>
+
+## Webhook Setup
+
+Set up webhooks to automate workflows, such as notifying Slack on doc updates or triggering deployments.
+
+<Steps>
+  <Step title="Create Webhook" icon="settings">
+    Navigate to your workspace settings > Integrations > Webhooks. Click "New Webhook".
+  </Step>
+  <Step title="Configure Payload" icon="code">
+    Enter your webhook URL and select events like `doc.updated` or `page.published`.
+  </Step>
+  <Step title="Test and Save" icon="play">
+    Send a test payload, then save. Verify receipt at your endpoint.
+  </Step>
+</Steps>
+
+Use this example payload structure:
+
+<CodeGroup tabs="JSON,Webhook URL">
+  ```json
+  {
+    "event": "doc.updated",
+    "doc_id": "abc123",
+    "workspace_id": "def456",
+    "timestamp": "2024-10-15T10:30:00Z",
+    "changes": { "title": "Updated Guide", "path": "/guide.mdx" }
+  }
+  ```
+
+  ```
+  https://your-webhook-url.com/mishavlogs?secret=YOUR_SECRET
+  ```
+</CodeGroup>
+
+<ParamField header="X-MishaVlogs-Signature" param-type="string" required="true">
+  HMAC SHA-256 signature for payload verification using your webhook secret.
+</ParamField>
+
+## Embedding External Content
+
+Embed dynamic content from third-party services directly into your docs.
+
+<Tabs>
+  <Tab title="YouTube" icon="video">
+    Use the embed code generator in your dashboard.
+
+    ```
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" width="560" height="315"></iframe>
+    ```
+
+    Paste into MDX as raw HTML.
+  </Tab>
+  <Tab title="Figma" icon="figma">
+    Copy the embed URL from Figma and add to your page.
+
+    ```
+    https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/file/...
+    ```
+  </Tab>
+  <Tab title="Notion" icon="notion">
+    Export Notion pages as embeds.
+
+    <CodeGroup tabs="Embed Code">
+      ```html
+      <iframe src="https://notion.so/embed/PAGE_ID" width="100%" height="500px"></iframe>
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Export Options
+
+Export your documentation for offline use or migration.
+
+| Format     | Use Case                  | Command/Example                  |
+|------------|---------------------------|----------------------------------|
+| PDF        | Printable guides          | `/export/pdf?doc_id=abc123`     |
+| HTML       | Static sites              | `/export/html?include_nav=true` |
+| Markdown   | Git repos                 | Download as ZIP from dashboard   |
+| JSON       | API imports               | `/export/json?pretty=true`      |
+
+<Expandable title="Advanced Export API" default-open="false">
+  Authenticate exports with `Authorization: Bearer YOUR_API_KEY`.
+
+  <Request tabs="cURL,JavaScript">
+    ```bash
+    curl -X POST https://api.example.com/v1/export/pdf \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"doc_id": "abc123", "format": "pdf"}'
+    ```
+
+    ```javascript
+    const response = await fetch('https://api.example.com/v1/export/pdf', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer YOUR_API_KEY',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ doc_id: 'abc123', format: 'pdf' })
+    });
+    ```
+  </Request>
+</Expandable>
+
+<Callout kind="tip">
+  For custom integrations, check the [API Reference](/api-reference) or contact support.
+</Callout>

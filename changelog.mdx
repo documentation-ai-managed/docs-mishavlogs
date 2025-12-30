@@ -1,0 +1,144 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and fixes in MishaVlogs.
+---
+
+## Stay Updated
+
+<Callout kind="info">
+Subscribe to our RSS feed or follow us on GitHub to get notified about new releases. Check this page regularly for the latest changes that impact your MishaVlogs documentation workflows.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation editing
+- Introduced version history with diff viewer for pages
+- New embed component for videos and iframes in docs
+
+## Bug Fixes
+
+- Fixed rendering issues with nested code blocks
+- Resolved mobile responsiveness for tables and cards
+- Patched authentication token refresh logic
+
+## Improvements
+
+- Enhanced search performance by `>50%`
+- Optimized image loading with lazy loading support
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Custom themes with brand color support (default: `#3B82F6`)
+- Integrated analytics dashboard for doc usage tracking
+- API endpoints for programmatic doc management
+
+## Improvements
+
+- Faster page load times with code splitting
+- Better accessibility with ARIA labels on components
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed legacy `{variable}` syntax; use backticks for inline code
+- Updated API base URL to `https://api.example.com/v1`
+
+## New Features
+
+- Full MDX component library (Cards, Steps, Tabs, etc.)
+- Project organization with spaces and folders
+- Export to PDF and Markdown formats
+
+## Initial Release
+
+Core documentation platform ready for production use.
+
+</Update>
+
+## Upgrade Instructions
+
+<Callout kind="tip">
+Test upgrades in a staging environment first. Review breaking changes above before proceeding.
+</Callout>
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export your documentation space:
+
+````bash
+misha-vlogs export --space "your-space-id" --format json
+````
+
+  </Step>
+
+  <Step title="Update CLI" icon="download">
+
+    Use your package manager to upgrade:
+
+    <CodeGroup tabs="npm,yarn,pnpm">
+````bash
+npm install -g misha-vlogs@latest
+````
+````bash
+yarn global add misha-vlogs@latest
+````
+````bash
+pnpm add -g misha-vlogs@latest
+````
+    </CodeGroup>
+
+  </Step>
+
+  <Step title="Verify Installation" icon="check-circle">
+
+    Run the version check:
+
+````bash
+misha-vlogs --version
+````
+
+    Expect output like `v1.2.0`.
+
+  </Step>
+
+  <Step title="Migrate Config" icon="settings">
+
+    Update your config file if needed:
+
+````json
+{
+  "apiUrl": "https://api.example.com/v1",
+  "theme": {
+    "brandColor": "#3B82F6"
+  }
+}
+````
+
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first documentation space in minutes.
+  </Card>
+
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API access with tokens.
+  </Card>
+
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Learn core concepts and features.
+  </Card>
+</Columns>
